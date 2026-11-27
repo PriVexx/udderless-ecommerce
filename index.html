@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Udderless — Milk Without the Moo!</title>
+    <meta
+      name="description"
+      content="Udderless — Better Than the Udders. Affordable 100% dairy-free plant-based milk alternatives across Classic, Fruit, and Special series."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFF8ED'/%3E%3Cpath d='M32 10C22 20 18 31 18 40c0 8.5 6.3 14 14 14s14-5.5 14-14c0-9-4-20-14-30z' fill='%23E94C91'/%3E%3Cpath d='M32 18c-3 8-4 15-4 22 0 4.5 2 8 4 9 3-4 6-10 6-16 0-5-2.5-10.5-6-15z' fill='%23F7C8D0' opacity='0.65'/%3E%3Cpath d='M36 16c6-5 13-5 16-3-2 7-7 11-13 11-1.5 0-2.5-.5-3-1.5' fill='%23536B43'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <!-- Sticky Navigation Bar -->
+    <header id="navbar" class="navbar">
+      <div class="container navbar__inner">
+        <a href="#/" class="navbar__logo" data-nav-close>
+          <span class="brand-logo brand-logo--md" aria-label="Udderless">
+            <svg class="brand-logo__mark" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true">
+              <path d="M18 4C11.5 11 9 18 9 23.5C9 28.8 13 32.5 18 32.5C23 32.5 27 28.8 27 23.5C27 18 24.5 11 18 4Z" fill="#E94C91" />
+              <path d="M15.5 17C14 20 13.5 22.8 14.2 25.5" stroke="#FFF8ED" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M21 10.5C25 7 30 7 32.5 8.5C31 13.5 27 16 22 15.5C21 14 20.6 12 21 10.5Z" fill="#536B43" />
+            </svg>
+            <span class="brand-logo__wordwrap">
+              <span class="brand-logo__word brand-logo__word--light">Udderless</span>
+              <svg class="brand-logo__swoosh" viewBox="0 0 132 16" fill="none" aria-hidden="true">
+                <path d="M4 12.5C34 5.5 84 3.5 126 6.5" stroke="#E94C91" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M24 11.5C58 6.5 92 6.5 121 11" stroke="#49332D" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
+              </svg>
+            </span>
+          </span>
+        </a>
+
+        <nav aria-label="Main navigation" class="navbar__nav">
+          <ul class="navbar__links">
+            <li><a href="#/" data-route="/">Home</a></li>
+            <li><a href="#/shop" data-route="/shop">Shop</a></li>
+            <li><a href="#/build-your-pack" data-route="/build-your-pack">Build Your Pack</a></li>
+            <li><a href="#/about" data-route="/about">About Us</a></li>
+            <li><a href="#/contact" data-route="/contact">Contact Us</a></li>
+          </ul>
+        </nav>
+
+        <div class="navbar__right">
+          <a href="#/cart" id="nav-cart-btn" class="cart-btn" data-nav-close aria-label="Shopping Cart (0 items)">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 01-8 0" />
+            </svg>
+            <span id="nav-cart-badge" class="cart-badge cart-badge--empty" aria-live="polite">0</span>
+          </a>
+
+          <button
+            type="button"
+            id="hamburger-btn"
+            class="hamburger"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="mobile-menu" hidden>
+        <ul>
+          <li><a href="#/" data-route="/" data-nav-close>Home</a></li>
+          <li><a href="#/shop" data-route="/shop" data-nav-close>Shop</a></li>
+          <li><a href="#/build-your-pack" data-route="/build-your-pack" data-nav-close>Build Your Pack</a></li>
+          <li><a href="#/about" data-route="/about" data-nav-close>About Us</a></li>
+          <li><a href="#/contact" data-route="/contact" data-nav-close>Contact Us</a></li>
+          <li><a href="#/cart" id="mobile-cart-link" data-route="/cart" data-nav-close>Cart (0)</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Active Page View Container (Swapped Smoothly by script.js) -->
+    <div id="app" class="page-wrapper"></div>
+
+    <!-- Site Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <a href="#/" class="footer__logo">
+            <span class="brand-logo brand-logo--lg" aria-label="Udderless">
+              <svg class="brand-logo__mark" viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true">
+                <path d="M18 4C11.5 11 9 18 9 23.5C9 28.8 13 32.5 18 32.5C23 32.5 27 28.8 27 23.5C27 18 24.5 11 18 4Z" fill="#E94C91" />
+                <path d="M15.5 17C14 20 13.5 22.8 14.2 25.5" stroke="#FFF8ED" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M21 10.5C25 7 30 7 32.5 8.5C31 13.5 27 16 22 15.5C21 14 20.6 12 21 10.5Z" fill="#95B87A" />
+              </svg>
+              <span class="brand-logo__wordwrap">
+                <span class="brand-logo__word brand-logo__word--dark">Udderless</span>
+                <svg class="brand-logo__swoosh" viewBox="0 0 132 16" fill="none" aria-hidden="true">
+                  <path d="M4 12.5C34 5.5 84 3.5 126 6.5" stroke="#E94C91" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M24 11.5C58 6.5 92 6.5 121 11" stroke="#F7C8D0" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
+                </svg>
+              </span>
+            </span>
+          </a>
+          <p class="footer__tagline">Better Than the Udders.</p>
+          <p class="footer__blurb">
+            100% dairy-free, lactose-free plant-based milk alternatives — crafted to be playful, delicious, and affordable for everyday routines.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4>Shop &amp; Packs</h4>
+          <ul>
+            <li><a href="#/">Home</a></li>
+            <li><a href="#/shop">Shop All</a></li>
+            <li><a href="#/product/3">Featured Flavour</a></li>
+            <li><a href="#/build-your-pack">Build Your Pack</a></li>
+            <li><a href="#/cart">Shopping Cart</a></li>
+            <li><a href="#/checkout">Checkout</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Brand &amp; Help</h4>
+          <ul>
+            <li><a href="#/about">About Us</a></li>
+            <li><a href="#/contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>Connect With Us</h4>
+          <ul class="footer__contact">
+            <li>
+              <span aria-hidden="true">📧</span>
+              <a href="mailto:hello@udderlesssite.com">hello@udderlesssite.com</a>
+            </li>
+            <li>
+              <span aria-hidden="true">📞</span>
+              <a href="tel:+1234567890">+123-456-7890</a>
+            </li>
+            <li>
+              <span aria-hidden="true">📱</span>
+              <span>@udderless</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <div class="container">
+          <p>© 2026 Udderless. All rights reserved. · <em>Better Than the Udders.</em></p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification Stack -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </body>
+</html>
