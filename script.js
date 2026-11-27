@@ -626,6 +626,7 @@
      ============================================================ */
   const CART_KEY = 'udderless_cart';
   const ORDERS_KEY = 'udderless_orders';
+  const ZAPIER_WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/29527018/4roqg7h/";
 
   function normalizeCartItem(item) {
     if (!item || typeof item.quantity !== 'number' || item.quantity < 1) return null;
@@ -2022,6 +2023,42 @@
     });
   }
 
+  function formatOrderItemsSummary(items) {
+    return items
+      .map((item) => {
+        const lineTotal = item.price * item.quantity;
+        const base = `${item.name} (${item.size}) × ${item.quantity} — ₹${lineTotal}`;
+        if (item.isCustomPack) {
+          const packOrig = item.originalPrice ?? item.originalSubtotal;
+          const details = [
+            item.flavours ? `Includes: ${item.flavours}` : '',
+            item.discountAmount > 0 && packOrig != null
+              ? `Original ₹${packOrig * item.quantity}, -₹${item.discountAmount * item.quantity} (${item.discountPercent}% off)`
+              : '',
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          return details ? `${base} [${details}]` : base;
+        }
+        return base;
+      })
+      .join('\n');
+  }
+
+  function sendOrderToZapier(orderPayload) {
+    if (typeof fetch !== 'function' || !ZAPIER_WEBHOOK_URL) return;
+    try {
+      fetch(ZAPIER_WEBHOOK_URL, {
+        method: "POST",
+        body: JSON.stringify(orderPayload),
+      }).catch(() => {
+        // Keep demo checkout non-blocking if webhook/network call fails
+      });
+    } catch {
+      // Ignore synchronous fetch errors cleanly
+    }
+  }
+
   // ── Page 6: Demo Checkout ─────────────────────────────────
   function renderCheckoutPage(app) {
     if (cart.length === 0 && !checkoutState.order) {
@@ -2306,6 +2343,24 @@
       } catch {
         // Ignore storage error gracefully
       }
+
+      const orderPayload = {
+        order_id: newOrder.id,
+        customer_name: newOrder.customer.fullName,
+        customer_email: newOrder.customer.email,
+        phone: newOrder.customer.phone,
+        address: newOrder.customer.address,
+        city: newOrder.customer.city,
+        pin_code: newOrder.customer.pin,
+        items_summary: formatOrderItemsSummary(newOrder.items),
+        subtotal: newOrder.originalTotal,
+        discount_amount: newOrder.savings,
+        total_amount: newOrder.total,
+        is_demo_order: true,
+        submitted_at: newOrder.placedAt,
+      };
+
+      sendOrderToZapier(orderPayload);
 
       clearCart();
       checkoutState.order = newOrder;
